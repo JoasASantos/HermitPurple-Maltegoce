@@ -45,7 +45,10 @@ chart_data = pd.DataFrame(
     },
     index=pd.date_range("2026-01-01", periods=7, freq="D"),
 )
-st.line_chart(chart_data)
+st.line_chart(
+    chart_data,
+    alt="Visits and sign-ups generally increase over the seven-day sample period.",
+)
 
 st.subheader("CSV file upload")
 uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
@@ -54,6 +57,10 @@ if uploaded_file is not None:
     try:
         uploaded_data = pd.read_csv(uploaded_file)
         st.success(f"Loaded {uploaded_file.name}")
-        st.dataframe(uploaded_data, use_container_width=True)
+        st.dataframe(
+            uploaded_data,
+            width="stretch",
+            alt=f"Uploaded CSV data from {uploaded_file.name}",
+        )
     except (pd.errors.ParserError, UnicodeDecodeError) as error:
         st.error(f"Unable to read the CSV file: {error}")
